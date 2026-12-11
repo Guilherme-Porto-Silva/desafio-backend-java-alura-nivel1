@@ -37,6 +37,11 @@ import java.util.List;
         return BANCO.findById(id).get();
     }
 
+    public Reserva buscar (ReservaStatus status) {
+
+        return BANCO.findByStatus(status).get();
+    }
+
     public Page<DadosExibicaoReserva> buscar (LocalDate inicio, Pageable p) {
 
         return BANCO.findAllByInicio(inicio, p).map(DadosExibicaoReserva::new);

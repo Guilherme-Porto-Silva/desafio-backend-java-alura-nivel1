@@ -23,12 +23,27 @@ import java.util.List;
 
     public Page<DadosExibicaoSala> listar (Pageable p) {
         
-        return BANCO.findAll(p).map(DadosExibicaoSala::new);
+        return BANCO.findAllByAtivaTrue(p).map(DadosExibicaoSala::new);
+    }
+
+    public Page<DadosExibicaoSala> listar (int capacidadeMinima, Pageable p) {
+
+        return BANCO.findAllByCapacidadeIsGreaterThanAndAtivaTrue(capacidadeMinima, p).map(DadosExibicaoSala::new);
+    }
+
+    public Page<DadosExibicaoSala> listarInativas (Pageable p) {
+
+        return BANCO.findAllByAtivaFalse(p).map(DadosExibicaoSala::new);
     }
 
     public Sala buscar (Long id) {
         
         return BANCO.findById(id).get();
+    }
+
+    public Sala buscar () {
+
+        return BANCO.findByAtivaTrue().get();
     }
 
     @Transactional public void criar (DadosCadastroSala dados) {

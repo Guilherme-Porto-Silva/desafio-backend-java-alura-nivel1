@@ -16,8 +16,6 @@ public interface ReservaRepository extends JpaRepository<Reserva, Long> {
 
     List<Reserva> findAllByStatus(ReservaStatus status);
 
-    Optional<Reserva> findByReservada(Sala reservada);
-
     Page<Reserva> findAllByInicio(LocalDate inicio, Pageable p);
 
     Page<Reserva> findAllByInicioAndFim(LocalDate inicio, LocalDate fim, Pageable p);

@@ -32,6 +32,26 @@ public class SalaController {
         return ResponseEntity.ok().body(salas);
     }
 
+    @GetMapping("?capacidadeMinima={capacidadeMinima}")
+    public ResponseEntity listar (@PathVariable int capacidadeMinima, @PageableDefault(size = TAMANHO_PAGINA_LISTAGEM) Pageable p) {
+
+        Page salas = servico.listar(capacidadeMinima, p);
+
+        if (salas == null) return ResponseEntity.ok().body("Não há, disponíveis agora, salas que aguentam " + capacidadeMinima + " ou mais pessoas.");
+
+        return ResponseEntity.ok().body(salas);
+    }
+
+    @GetMapping("/inativas")
+    public ResponseEntity listarInativas (@PageableDefault(size = TAMANHO_PAGINA_LISTAGEM) Pageable p) {
+
+        Page salas = servico.listarInativas(p);
+
+        if (salas == null) return ResponseEntity.ok().body("Todas as salas cadastradas estão ativas.");
+
+        return ResponseEntity.ok().body(salas);
+    }
+
     @GetMapping("?id={id}") public ResponseEntity buscar (@PathVariable Long id) {
 
         Sala buscada = servico.buscar(id);
@@ -41,16 +61,23 @@ public class SalaController {
         return ResponseEntity.ok().body(buscada);
     }
 
-    @PostMapping
-    public ResponseEntity criar (@RequestBody @Valid DadosCadastroSala dados) {
+    @GetMapping("/aleatoria") public ResponseEntity buscarAleatoria () {
+
+        Sala buscada = servico.buscar();
+
+        if (buscada == null) return ResponseEntity.ok().body("Parece que todas as salas cadastradas estão reservadas ou inativas, agora.");
+
+        return ResponseEntity.ok().body(buscada);
+    }
+
+    @PostMapping public ResponseEntity criar (@RequestBody @Valid DadosCadastroSala dados) {
 
         servico.criar(dados);
 
         return ResponseEntity.ok().body("Sala criada com sucesso.");
     }
 
-    @PutMapping
-    public ResponseEntity atualizar (@RequestBody @Valid DadosAtualizacaoSala dados) {
+    @PutMapping public ResponseEntity atualizar (@RequestBody @Valid DadosAtualizacaoSala dados) {
 
         servico.atualizar(dados);
 

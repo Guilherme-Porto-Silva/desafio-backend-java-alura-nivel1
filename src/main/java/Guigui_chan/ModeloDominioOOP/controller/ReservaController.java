@@ -2,6 +2,7 @@ package Guigui_chan.ModeloDominioOOP.controller;
 
 import Guigui_chan.ModeloDominioOOP.domain.DTO.reserva.DadosAtualizacaoReserva;
 import Guigui_chan.ModeloDominioOOP.domain.DTO.reserva.DadosCadastroReserva;
+import Guigui_chan.ModeloDominioOOP.domain.componentes.ReservaStatus;
 import Guigui_chan.ModeloDominioOOP.domain.entidades.Reserva;
 import Guigui_chan.ModeloDominioOOP.domain.service.ReservaService;
 import jakarta.validation.Valid;
@@ -44,6 +45,15 @@ public class ReservaController {
         Reserva buscada = servico.buscar(id);
 
         if (buscada == null) return ResponseEntity.badRequest().body("Não encontrei...");
+
+        return ResponseEntity.ok().body(buscada);
+    }
+
+    @GetMapping("?status={status}") public ResponseEntity buscar (@PathVariable ReservaStatus status) {
+
+        Reserva buscada = servico.buscar(status);
+
+        if (buscada == null) return ResponseEntity.ok().body("Não encontrei uma reserva sequer com o status " + status);
 
         return ResponseEntity.ok().body(buscada);
     }
