@@ -79,5 +79,7 @@ import java.util.List;
         if (dados.reservada() != null) atualizada.setReservada(dados.reservada());
 
         if (dados.status() > 0) atualizada.setStatus(ReservaStatus.parseReservaStatus(dados.status()));
+
+        validadores.forEach((validador) -> validador.validar(atualizada));
     }
 }

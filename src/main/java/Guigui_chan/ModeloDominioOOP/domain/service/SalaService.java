@@ -59,6 +59,6 @@ import java.util.List;
 
         if (dados.capacidade() > 0) atualizada.redimensionar(dados.capacidade());
 
-        BANCO.save(atualizada);
+        validadores.forEach((validador) -> validador.validar(atualizada));
     }
 }
