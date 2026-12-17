@@ -31,7 +31,7 @@ import java.util.Optional;
 
     public RoomService (RoomBank bank) { BANK = bank; }
 
-    private final String UPDATE_ROOM_NOT_FOUND_WARN = "A sala da qual a atualização foi requisitada não foi encontrada no banco de daods. Tente cadastrá-la.";
+    private final String UPDATE_ROOM_NOT_FOUND_WARN = "A sala com a qual um trabalho foi requisitado não foi encontrada no banco de daods. Tente cadastrá-la.";
 
     /**
      * Procura uma sala pelo id.
@@ -74,6 +74,12 @@ import java.util.Optional;
         BANK.save(created);
     }
 
+    /**
+     * Atualiza uma sala, se nenhum validador lançar uma excessão.
+     *
+     * @param data os dados de cadatro vindos do controlador
+     *
+     */
     @Transactional public void update (DataRoomUpdate data) {
 
         Optional<Room> updatedOptional = BANK.findById(data.id());
@@ -87,5 +93,26 @@ import java.util.Optional;
         if (data.name() != null && data.name().trim().length() > 2) updated.setName(data.name().trim());
 
         if (data.capacity() != null && data.capacity() > 0) updated.setCapacity(data.capacity());
+    }
+
+    /**
+     * Apaga uma sala, se o id passado existir.
+     *
+     * @param id o identificador da sala, vindo do controlador
+     *
+     * @return {@code true} quando consegue apagar a sala e {@code false} quando não consegue
+     *
+     */
+    @Transactional public boolean delete (Long id) {
+
+        Optional<Room> deletedOptional = BANK.findById(id);
+
+        if (deletedOptional.isEmpty()) return false;
+
+        Room deleted = deletedOptional.get();
+
+        BANK.delete(deleted);
+
+        return true;
     }
 }
