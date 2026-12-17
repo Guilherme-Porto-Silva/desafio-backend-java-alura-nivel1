@@ -21,7 +21,7 @@ import java.util.Optional;
 
     private final RoomBank BANK;
 
-    public RoomService(RoomBank bank) { BANK = bank; }
+    public RoomService (RoomBank bank) { BANK = bank; }
 
     /**
      * Procura uma sala pelo id.
@@ -29,7 +29,7 @@ import java.util.Optional;
      * @param id o id da sala procurada
      * @return a sala pronta para exibição, ou {@code Optional.empty()} quando o id é desconhecido
      */
-    public Optional<DataRoomDisplay> buscar (Long id) {
+    public Optional<DataRoomDisplay> search (Long id) {
 
         return BANK.findById(id).map(DataRoomDisplay::new);
     }
