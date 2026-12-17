@@ -1,5 +1,6 @@
 package Guigui_chan.desafio_backend_java_alura_nivel1.domain.entity;
 
+import Guigui_chan.desafio_backend_java_alura_nivel1.domain.DTO.room.DataRoomRegistry;
 import jakarta.persistence.*;
 
 @Entity
