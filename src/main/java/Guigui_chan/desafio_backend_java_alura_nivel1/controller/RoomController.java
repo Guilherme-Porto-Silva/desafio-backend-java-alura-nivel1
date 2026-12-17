@@ -86,4 +86,32 @@ public class RoomController {
             return ResponseEntity.internalServerError().body(e);
         }
     }
+
+    /**
+     * Tenta atualizar uma sala, chamando o método do serviço.
+     *
+     * @param data o corpo da requisição HTTPS, contendo os dados que serão usados na atualização
+     * @return {@code 200 OK} com um texto dizendo que deu tudo certo, {@code 400 Bad Request} com uma explicação quando os dados eram inválidos, ou {@code 500 Internal Server Error} com uma explicação quando ocorre um problema inesperado
+     */
+    @PutMapping public ResponseEntity update (@RequestBody @Valid DataRoomUpdate data) {
+
+        try {
+
+            SERVICE.update(data);
+
+            if (data.name().isBlank()) return ResponseEntity.ok().body("Sala atualizada com sucesso.");
+
+            else return ResponseEntity.ok().body(data.name() + " foi atualizada com sucesso.");
+        }
+
+        catch (RuntimeException e) {
+
+            return ResponseEntity.badRequest().body(e);
+        }
+
+        catch (Exception e) {
+
+            return ResponseEntity.internalServerError().body(e);
+        }
+    }
 }
