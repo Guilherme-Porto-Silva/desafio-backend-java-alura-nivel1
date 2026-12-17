@@ -2,6 +2,7 @@ package Guigui_chan.desafio_backend_java_alura_nivel1.controller;
 
 import Guigui_chan.desafio_backend_java_alura_nivel1.domain.DTO.room.DataRoomDisplay;
 import Guigui_chan.desafio_backend_java_alura_nivel1.domain.DTO.room.DataRoomRegistry;
+import Guigui_chan.desafio_backend_java_alura_nivel1.domain.DTO.room.DataRoomUpdate;
 import Guigui_chan.desafio_backend_java_alura_nivel1.domain.service.RoomService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;

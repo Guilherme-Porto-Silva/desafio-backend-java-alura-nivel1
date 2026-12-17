@@ -2,6 +2,7 @@ package Guigui_chan.desafio_backend_java_alura_nivel1.domain.service;
 
 import Guigui_chan.desafio_backend_java_alura_nivel1.domain.DTO.room.DataRoomDisplay;
 import Guigui_chan.desafio_backend_java_alura_nivel1.domain.DTO.room.DataRoomRegistry;
+import Guigui_chan.desafio_backend_java_alura_nivel1.domain.DTO.room.DataRoomUpdate;
 import Guigui_chan.desafio_backend_java_alura_nivel1.domain.bank.RoomBank;
 import Guigui_chan.desafio_backend_java_alura_nivel1.domain.entity.Room;
 import Guigui_chan.desafio_backend_java_alura_nivel1.domain.validation.room.RoomValidator;
@@ -10,7 +11,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.Optional;
 
@@ -30,6 +30,8 @@ import java.util.Optional;
     private final RoomBank BANK;
 
     public RoomService (RoomBank bank) { BANK = bank; }
+
+    private final String UPDATE_ROOM_NOT_FOUND_WARN = "A sala da qual a atualização foi requisitada não foi encontrada no banco de daods. Tente cadastrá-la.";
 
     /**
      * Procura uma sala pelo id.
@@ -70,5 +72,20 @@ import java.util.Optional;
         for (RoomValidator validator: validators) validator.validate(created);
 
         BANK.save(created);
+    }
+
+    @Transactional public void update (DataRoomUpdate data) {
+
+        Optional<Room> updatedOptional = BANK.findById(data.id());
+
+        if (updatedOptional.isEmpty())
+
+            throw new IllegalArgumentException(UPDATE_ROOM_NOT_FOUND_WARN);
+
+        Room updated = updatedOptional.get();
+
+        if (data.name() != null && data.name().trim().length() > 2) updated.setName(data.name().trim());
+
+        if (data.capacity() != null && data.capacity() > 0) updated.setCapacity(data.capacity());
     }
 }
