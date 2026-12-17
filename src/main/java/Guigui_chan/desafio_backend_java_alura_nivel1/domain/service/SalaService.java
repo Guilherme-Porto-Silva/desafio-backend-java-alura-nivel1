@@ -1,3 +1,4 @@
+import Guigui_chan.desafio_backend_java_alura_nivel1.domain.bank.SalaRepository;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
@@ -37,7 +38,7 @@ import java.util.Optional;
      */
     public Optional<Page<DadosExibicaoSala>> listar (Pageable p) {
 
-        Page<DadosExibicaoSala> salas = BANCO.findAllByAtivaTrue(p).map(DadosExibicaoSala::new);
+        Page<DadosExibicaoSala> salas = BANCO.findAllByActiveTrue(p).map(DadosExibicaoSala::new);
 
         if (salas.isEmpty()) return Optional.empty();
 
