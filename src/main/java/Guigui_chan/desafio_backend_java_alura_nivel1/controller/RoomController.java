@@ -33,9 +33,9 @@ public class RoomController {
     public RoomController (RoomService service) { SERVICE = service; }
 
     /**
-     * Procura uma Room pelo id.
+     * Procura uma sala pelo id.
      *
-     * @param id o id da Room procurada
+     * @param id o id da sala procurada
      * @return {@code 200 OK} com a Room, ou {@code 404 Not Found} com uma explicação quando o id é desconhecido
      */
     @GetMapping(params = "id") public ResponseEntity search (@RequestParam Long id) {
@@ -114,5 +114,20 @@ public class RoomController {
 
             return ResponseEntity.internalServerError().body(e);
         }
+    }
+
+    /**
+     * Procura uma Room pelo id e apaga ela do banco de dados.
+     *
+     * @param id o id da sala procurada
+     * @return {@code 200 OK} com a Room, ou {@code 404 Not Found} com uma explicação quando o id é desconhecido
+     */
+    @DeleteMapping(params = "id") public ResponseEntity delete (@RequestParam Long id) {
+
+        boolean worked = SERVICE.delete(id);
+
+        if (worked) return ResponseEntity.ok().body("Sala apagada com sucesso.");
+
+        else return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Não encontrei a sala " + id + '.');
     }
 }
