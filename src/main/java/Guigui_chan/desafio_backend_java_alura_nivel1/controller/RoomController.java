@@ -130,4 +130,19 @@ public class RoomController {
 
         else return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Não encontrei a sala " + id + '.');
     }
+
+    /**
+     * Tenta mudar a atividade de uma sala, chamando o método do serviço.
+     *
+     * @param id o id da sala procurada
+     * @return {@code 200 OK} com um texto dizendo que deu tudo certo, ou {@code 404 Not Found} com uma explicação, quando a sala não é encontrada
+     */
+    @PutMapping(params = "id") public ResponseEntity toggleActivity (@RequestParam Long id) {
+
+        boolean worked = SERVICE.toggleActivity(id);
+
+        if (worked) return ResponseEntity.ok().body("Estado de atividade da sala " + id + " alterado com sucesso.");
+
+        else return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Não encontrei a sala " + id + '.');
+    }
 }

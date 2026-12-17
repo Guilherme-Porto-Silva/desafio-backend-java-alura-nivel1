@@ -115,4 +115,25 @@ import java.util.Optional;
 
         return true;
     }
+
+    /**
+     * Muda a atividade de uma sala, se o id passado existir.
+     *
+     * @param id o identificador da sala, vindo do controlador
+     *
+     * @return {@code true} quando consegue apagar a sala e {@code false} quando não consegue
+     *
+     */
+    @Transactional public boolean toggleActivity (Long id) {
+
+        Optional<Room> toggledOptional = BANK.findById(id);
+
+        if (toggledOptional.isEmpty()) return false;
+
+        Room toggled = toggledOptional.get();
+
+        toggled.setActive(!toggled.getActive());
+
+        return true;
+    }
 }
