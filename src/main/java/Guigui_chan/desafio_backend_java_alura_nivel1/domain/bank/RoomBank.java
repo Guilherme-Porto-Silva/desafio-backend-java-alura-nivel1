@@ -4,7 +4,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-@Repository public interface SalaRepository extends JpaRepository<Sala, Long> {
+@Repository public interface RoomBank extends JpaRepository<Room, Long> {
 
-    Page<Sala> findAllByActiveTrue(Pageable p);
+    Page<Room> findAllByActiveTrue(Pageable p);
 }

@@ -1,4 +1,4 @@
-import Guigui_chan.desafio_backend_java_alura_nivel1.domain.bank.SalaRepository;
+import Guigui_chan.desafio_backend_java_alura_nivel1.domain.bank.RoomBank;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
@@ -13,11 +13,11 @@ import java.util.Optional;
  * <p>Este serviço entrega o {@code Optional} pronto. Quem chama {@code get()}, depois de
  * {@code isPresent()}, é o {@code SalaController}.</p>
  */
-@Service public class SalaService {
+@Service public class RoomService {
 
-    private final SalaRepository BANCO;
+    private final RoomBank BANK;
 
-    public SalaService (SalaRepository banco) { BANCO = banco; }
+    public RoomService(RoomBank bank) { BANK = bank; }
 
     /**
      * Procura uma sala pelo id.
@@ -25,9 +25,9 @@ import java.util.Optional;
      * @param id o id da sala procurada
      * @return a sala pronta para exibição, ou {@code Optional.empty()} quando o id é desconhecido
      */
-    public Optional<DadosExibicaoSala> buscar (Long id) {
+    public Optional<DataRoomDisplay> buscar (Long id) {
 
-        return BANCO.findById(id).map(DadosExibicaoSala::new);
+        return BANK.findById(id).map(DataRoomDisplay::new);
     }
 
     /**
@@ -36,12 +36,12 @@ import java.util.Optional;
      * @param p a página pedida
      * @return a página de salas, ou {@code Optional.empty()} quando nenhuma sala está ativa
      */
-    public Optional<Page<DadosExibicaoSala>> listar (Pageable p) {
+    public Optional<Page<DataRoomDisplay>> list (Pageable p) {
 
-        Page<DadosExibicaoSala> salas = BANCO.findAllByActiveTrue(p).map(DadosExibicaoSala::new);
+        Page<DataRoomDisplay> rooms = BANK.findAllByActiveTrue(p).map(DataRoomDisplay::new);
 
-        if (salas.isEmpty()) return Optional.empty();
+        if (rooms.isEmpty()) return Optional.empty();
 
-        return Optional.of(salas);
+        return Optional.of(rooms);
     }
 }
