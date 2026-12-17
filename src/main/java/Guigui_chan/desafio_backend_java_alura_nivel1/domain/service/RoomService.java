@@ -1,4 +1,8 @@
+package Guigui_chan.desafio_backend_java_alura_nivel1.domain.service;
+
+import Guigui_chan.desafio_backend_java_alura_nivel1.domain.DTO.room.DataRoomDisplay;
 import Guigui_chan.desafio_backend_java_alura_nivel1.domain.bank.RoomBank;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
