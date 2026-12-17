@@ -1,11 +1,17 @@
 package Guigui_chan.desafio_backend_java_alura_nivel1.domain.service;
 
 import Guigui_chan.desafio_backend_java_alura_nivel1.domain.DTO.room.DataRoomDisplay;
+import Guigui_chan.desafio_backend_java_alura_nivel1.domain.DTO.room.DataRoomRegistry;
 import Guigui_chan.desafio_backend_java_alura_nivel1.domain.bank.RoomBank;
+import Guigui_chan.desafio_backend_java_alura_nivel1.domain.entity.Room;
+import Guigui_chan.desafio_backend_java_alura_nivel1.domain.validation.room.RoomValidator;
+import jakarta.transaction.Transactional;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -18,6 +24,8 @@ import java.util.Optional;
  * {@code isPresent()}, é o {@code SalaController}.</p>
  */
 @Service public class RoomService {
+
+    @Autowired List<RoomValidator> validators;
 
     private final RoomBank BANK;
 
@@ -47,5 +55,20 @@ import java.util.Optional;
         if (rooms.isEmpty()) return Optional.empty();
 
         return Optional.of(rooms);
+    }
+
+    /**
+     * Cria uma sala, chamada todos os validadores para testá-la e, se nenhum validador lançar uma excessão, guarda-a no banco de dados.
+     *
+     * @param data os dados de cadatro vindos do controlador
+     *
+     */
+    @Transactional public void cadastre (DataRoomRegistry data) {
+
+        Room created = new Room(data);
+
+        for (RoomValidator validator: validators) validator.validate(created);
+
+        BANK.save(created);
     }
 }

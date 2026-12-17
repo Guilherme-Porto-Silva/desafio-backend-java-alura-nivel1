@@ -67,11 +67,11 @@ public class RoomController {
      * @param data o corpo da requisição HTTPS, contendo os dados que serão usados no cadastro
      * @return {@code 200 OK} com um texto dizendo que deu tudo certo, {@code 400 Bad Request} com uma explicação quando os dados eram inválidos, ou {@code 500 Internal Server Error} com uma explicação quando ocorre um problema inesperado
      */
-    @PostMapping public ResponseEntity cadastrate (@RequestBody @Valid DataRoomRegistry data) {
+    @PostMapping public ResponseEntity cadastre (@RequestBody @Valid DataRoomRegistry data) {
 
         try {
 
-            SERVICE.cadastrate(data);
+            SERVICE.cadastre(data);
 
             return ResponseEntity.ok().body(data.name() + " foi cadastrada com sucesso.");
         }
