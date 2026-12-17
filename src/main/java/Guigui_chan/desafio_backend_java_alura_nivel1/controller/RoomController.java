@@ -1,16 +1,16 @@
 package Guigui_chan.desafio_backend_java_alura_nivel1.controller;
 
 import Guigui_chan.desafio_backend_java_alura_nivel1.domain.DTO.room.DataRoomDisplay;
+import Guigui_chan.desafio_backend_java_alura_nivel1.domain.DTO.room.DataRoomRegistry;
 import Guigui_chan.desafio_backend_java_alura_nivel1.domain.service.RoomService;
+import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
 import java.util.Optional;
 
 /**
@@ -59,5 +59,31 @@ public class RoomController {
         if (expected.isPresent()) return ResponseEntity.ok().body(expected.get());
 
         else return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Não há salas ativas no momento.");
+    }
+
+    /**
+     * Tenta cadastrar uma nova sala no sistema, chamando o método do serviço.
+     *
+     * @param data o corpo da requisição HTTPS, contendo os dados que serão usados no cadastro
+     * @return {@code 200 OK} com um texto dizendo que deu tudo certo, {@code 400 Bad Request} com uma explicação quando os dados eram inválidos, ou {@code 500 Internal Server Error} com uma explicação quando ocorre um problema inesperado
+     */
+    @PostMapping public ResponseEntity cadastre (@RequestBody @Valid DataRoomRegistry data) {
+
+        try {
+
+            SERVICE.cadastre(data);
+
+            return ResponseEntity.ok().body(data.name() + " foi cadastrada com sucesso.");
+        }
+
+        catch (RuntimeException e) {
+
+            return ResponseEntity.badRequest().body(e);
+        }
+
+        catch (Exception e) {
+
+            return ResponseEntity.internalServerError().body(e);
+        }
     }
 }
